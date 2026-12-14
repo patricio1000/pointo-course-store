@@ -4,19 +4,20 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Pointo Store{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{% static 'shop/pointo-mark.png' %}">
   <link rel="stylesheet" href="{% static 'shop/store.css' %}">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="notice">CSC413 PRACTICE STORE <span>Simulated orders only. No payments or shipping.</span></div>
-<header class="site-header wrapper">
-  <a class="brand" href="{% url 'shop:product_list' %}"><span class="brand-mark">p.</span> Pointo<span class="brand-light">Store</span></a>
+<div class="notice"><strong>CLASS DEMO</strong><span>Simulated orders only. No payments or shipping.</span></div>
+<header class="header-shell"><div class="site-header wrapper">
+  <a class="brand" href="{% url 'shop:product_list' %}"><img class="brand-mark" src="{% static 'shop/pointo-mark.png' %}" width="38" height="38" alt=""> <span>pointo<span class="brand-light"> / store</span></span></a>
   <nav aria-label="Main navigation"><a href="{% url 'shop:product_list' %}">Shop</a><a class="cart-link" href="{% url 'cart:cart_detail' %}">Cart <span class="badge">{{ cart|length }}</span></a></nav>
-</header>
+</div></header>
 <main id="main" class="wrapper">
   {% if messages %}<div class="messages" aria-live="polite">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
   {% block content %}{% endblock %}
 </main>
-<footer class="wrapper"><span>Pointo Store · A small-business accessories project.</span><a href="{% url 'admin:index' %}">Store administration</a><span>Demo products & prices · USD</span></footer>
+<footer class="wrapper"><span>Pointo Store · CSC 413 classroom project</span><a href="{% url 'admin:index' %}">Store administration</a><span>Demo products & prices · USD</span></footer>
 </body>
 </html>
